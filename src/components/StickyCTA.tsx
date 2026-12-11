@@ -1,16 +1,14 @@
 import { AnimatePresence, m } from 'motion/react';
-import { ArrowRight } from 'lucide-react';
 import { brand, cta } from '../data/content';
 import { InstagramIcon } from './icons/InstagramIcon';
 
 interface StickyCTAProps {
-  onJoin: () => void;
   /** Se oculta cuando el footer (que tiene su propio CTA) está en pantalla. */
   hidden: boolean;
 }
 
 /** Dock inferior al alcance del pulgar. */
-export function StickyCTA({ onJoin, hidden }: StickyCTAProps) {
+export function StickyCTA({ hidden }: StickyCTAProps) {
   return (
     <AnimatePresence>
       {!hidden && (
@@ -36,28 +34,19 @@ export function StickyCTA({ onJoin, hidden }: StickyCTAProps) {
               {cta.question}
             </p>
 
-            <button
-              type="button"
-              onClick={onJoin}
-              aria-haspopup="dialog"
-              className="relative flex h-12 shrink-0 items-center gap-1.5 overflow-clip rounded-2xl bg-accent pr-3 pl-4 text-[0.9rem] font-extrabold text-ieee-navy shadow-[0_6px_18px_-4px_rgb(250_204_21/0.6)] transition active:scale-95"
+            <a
+              href={brand.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${cta.followLabel} (@${brand.instagramHandle})`}
+              className="relative flex h-12 shrink-0 items-center gap-2 overflow-clip rounded-2xl bg-accent pr-4 pl-3.5 text-[0.9rem] font-extrabold text-ieee-navy shadow-[0_6px_18px_-4px_rgb(250_204_21/0.6)] transition active:scale-95"
             >
               <span
                 aria-hidden="true"
                 className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-white/60 to-transparent motion-reduce:hidden"
               />
-              <span className="relative">{cta.action}</span>
-              <ArrowRight className="relative size-4" aria-hidden="true" />
-            </button>
-
-            <a
-              href={brand.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Instagram @${brand.instagramHandle}`}
-              className="relative grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-white ring-1 ring-white/15 transition active:scale-95"
-            >
-              <InstagramIcon className="size-[1.35rem]" />
+              <InstagramIcon className="relative size-5" />
+              <span className="relative">{cta.followLabel}</span>
             </a>
           </div>
         </m.div>

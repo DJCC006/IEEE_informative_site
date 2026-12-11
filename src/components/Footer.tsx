@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import { ArrowRight, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import logoUnitec from '../assets/logo-unitec.png';
 import logoIeee from '../assets/logo-ieee.png';
 import { brand, cta, footer, navLinks } from '../data/content';
@@ -7,11 +7,10 @@ import { InstagramIcon } from './icons/InstagramIcon';
 import { Stripes, Swoosh } from './Decorations';
 
 interface FooterProps {
-  onJoin: () => void;
   ref?: Ref<HTMLElement>;
 }
 
-export function Footer({ onJoin, ref }: FooterProps) {
+export function Footer({ ref }: FooterProps) {
   return (
     <footer ref={ref} className="relative overflow-clip bg-ieee-blue text-white">
       {/* Curva superior: transición suave desde la sección blanca */}
@@ -27,24 +26,13 @@ export function Footer({ onJoin, ref }: FooterProps) {
           {cta.question} <span className="text-accent">{cta.action}</span>
         </h2>
 
-        <button
-          type="button"
-          onClick={onJoin}
-          aria-haspopup="dialog"
-          className="mt-7 flex h-14 w-full items-center justify-between rounded-2xl bg-accent pr-2 pl-5 text-base font-extrabold text-ieee-navy shadow-[0_10px_30px_-8px_rgb(250_204_21/0.55)] transition active:scale-[0.98]"
-        >
-          {footer.joinLabel}
-          <span className="grid size-10 place-items-center rounded-xl bg-ieee-navy text-accent">
-            <ArrowRight className="size-5" aria-hidden="true" />
-          </span>
-        </button>
 
         {/* Tarjeta de perfil de Instagram */}
         <a
           href={brand.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 flex items-center gap-3.5 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur-sm transition active:scale-[0.98]"
+          className="mt-7 flex items-center gap-3.5 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur-sm transition active:scale-[0.98]"
         >
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-accent via-[#f59e0b] to-[#ec4899] p-[2px]">
             <span className="grid size-full place-items-center rounded-full bg-ieee-navy">
@@ -55,7 +43,7 @@ export function Footer({ onJoin, ref }: FooterProps) {
             <span className="block text-base font-bold">@{brand.instagramHandle}</span>
             <span className="block text-[0.8rem] leading-snug text-white/70">{footer.instagramPitch}</span>
           </span>
-          <span className="shrink-0 rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-ieee-navy">Seguir</span>
+          <span className="shrink-0 rounded-lg bg-accent px-3 py-1.5 text-xs font-extrabold text-ieee-navy">Seguir</span>
         </a>
 
         <nav aria-label="Secciones" className="mt-10 border-t border-white/15 pt-6">

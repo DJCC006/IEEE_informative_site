@@ -4,6 +4,10 @@
 
 ## Estado actual del proyecto
 
+**Completado — sin pre-registro (sesión 4)**
+- [x] Retirados el formulario de pre-registro y sus botones ("¡Únete hoy mismo!" del dock y "Pre-regístrate ahora" del footer): todavía no hay backend.
+- [x] Dock inferior: "¿Listo para innovar?" + botón amarillo "Síguenos en Instagram". Footer: el titular del panfleto se mantiene y la tarjeta de perfil de Instagram es el CTA principal.
+
 **Completado — preparación para Vercel (sesión 3)**
 - [x] Revisión de estructura: lockfile con binarios Linux, imports con mayúsculas/minúsculas correctas, `dist/` y `.env` fuera de git.
 - [x] `vercel.json`, `.nvmrc`, `engines.node`, `.gitattributes`, `.vercelignore` y `.gitignore` ampliado.
@@ -27,7 +31,7 @@
 - [x] Actividades y Proyectos: imagen en marco de laptop + 4 tarjetas expandibles con badges y dato atractivo (interactivo 2).
 - [x] Beneficios de Ser Miembro: foto, marca de agua "INGENIERÍA", acordeón (v1; bento en v2) y chips de capítulos WIE / Computer Society / EMBS / PES (interactivo 3).
 - [x] Footer con CTA y barra fija inferior (¿Listo para innovar? / ¡Únete hoy mismo! / Instagram @Balam.ieee).
-- [x] Modal (bottom sheet) de pre-registro con validación; guarda en localStorage o envía a un endpoint configurable.
+- [x] ~~Modal (bottom sheet) de pre-registro~~ (retirado en la sesión 4).
 - [x] Probado en navegador a 375×812 y 430×932: sin scroll horizontal, sin errores de consola; tabs, tarjetas, acordeón, chips, validación, envío y cierre con Escape verificados.
 - [x] `npm run build` sin errores (typecheck + bundle).
 
@@ -59,6 +63,15 @@
 - Los 33 imports relativos y los recursos de `index.html` coinciden exactamente (mayúsculas/minúsculas) con los archivos versionados.
 - Agregados `vercel.json`, `.nvmrc`, `engines.node: 24.x`, `.gitattributes` (LF), `.vercelignore`; `.gitignore` + `.vercel`, `.env*.local`, `.DS_Store`. Config `preview` en `.claude/launch.json`.
 - Build limpio OK; en `vite preview` cargan las 5 imágenes y solo el subconjunto latino de Open Sans; consola sin errores.
+
+### 2026-12-11 — Sesión 4: se retira el pre-registro
+- Pedido del usuario: quitar todo lo que abre el formulario ("¡Únete hoy mismo!", "Pre-regístrate ahora") porque la funcionalidad aún no funciona; dejar solo la redirección a Instagram.
+- Eliminados `JoinModal.tsx`, `src/lib/registration.ts`, `.env.example`, el objeto `preRegistration` y `footer.joinLabel` de `content.ts`, y el estado `joinOpen` de `App.tsx`.
+- `StickyCTA.tsx`: el botón amarillo ahora es un enlace "Síguenos en Instagram" (texto nuevo `cta.followLabel`); se quitó el botón cuadrado de Instagram, que quedaba duplicado.
+- `Footer.tsx`: se quitó el botón "Pre-regístrate ahora"; el chip "Seguir" de la tarjeta de Instagram pasó a amarillo.
+- Se conserva el titular del panfleto "¿Listo para innovar? ¡Únete hoy mismo!" como texto (no abre nada).
+- **Cómo recuperar el formulario:** `git checkout 3d450a2 -- src/components/JoinModal.tsx src/lib/registration.ts .env.example` y revertir los cambios de esta sesión en `App.tsx`, `Footer.tsx`, `StickyCTA.tsx` y `content.ts`.
+- Verificado: build OK, sin scroll horizontal a 375 px, dock oculto en el footer, sin errores de consola.
 
 ## Snapshot de diseño v1 (antes del rediseño UI de la sesión 2)
 
@@ -104,28 +117,25 @@ Descripción del primer diseño, por si hay que revertir partes:
 - `activities[].badges`: chips derivados del texto original.
 - (v1) `benefits[].detail` fue eliminado en v2 para descargar los mosaicos; en su lugar hay `kicker` (Investigación / Conexiones / Comunidad).
 - `chapters[].focus` (WIE, Computer Society, EMBS, PES): descripciones generales del enfoque de cada sociedad/grupo IEEE.
-- Textos del pre-registro y del mensaje de éxito ("¡Te damos la bienvenida!", lenguaje inclusivo).
-- `preRegistration.careerSuggestions`: lista de carreras SUGERIDAS en el campo Carrera (acepta texto libre). Los nombres oficiales de UNITEC no se verificaron.
 
 **Imágenes**
 - Las fotos y logos salen del propio panfleto (resolución limitada a la del PNG de referencia). Si se consiguen los originales en alta resolución, reemplazar los archivos de `src/assets/` con el mismo nombre.
 - Alt text de la foto grupal asume que es del "IX Congreso de Ingeniería CIMEQH 2026" (se lee en el fondo de la foto).
 
 **Técnicas**
-- Pre-registro sin backend por defecto: se guarda en `localStorage` del dispositivo que llena el formulario (es decir, del celular del estudiante). **No sirve para recolectar datos reales** hasta configurar `VITE_REGISTRATION_ENDPOINT`.
-- Validación de contacto: 8–12 dígitos (cuentas UNITEC y celulares de Honduras tienen 8; se toleran prefijos como +504).
+- Sesión 4: no hay pre-registro; todos los CTA llevan a Instagram. Nuevo texto de interfaz: "Síguenos en Instagram".
 - v2: Actividades usa carrusel horizontal (una tarjeta por vista, la siguiente asoma para invitar a deslizar). Beneficios muestra todo el texto sin taps (bento); la única interacción es elegir capítulo.
 - v2: el dock inferior se oculta cuando el footer está en pantalla (el footer ya tiene CTA e Instagram), para no duplicar botones.
-- v2: textos nuevos de interfaz: "Desliza para ver más", "{n} pilares", "Forma parte de la rama", "Pre-regístrate ahora", "Talleres, competencias y eventos de la rama.", "Seguir", "Volver".
+- v2: textos nuevos de interfaz: "Desliza para ver más", "{n} pilares", "Forma parte de la rama", "Talleres, competencias y eventos de la rama.", "Seguir", "Volver".
 - URL de Instagram: `https://www.instagram.com/balam.ieee/`.
 
 ## Próximos pasos / siguientes tareas
 
-- [ ] **Conectar el pre-registro a un backend real**: crear p. ej. un Google Apps Script / Formspree / API propia y poner su URL en `.env` como `VITE_REGISTRATION_ENDPOINT`. (Con Apps Script puede requerirse `Content-Type: text/plain` para evitar el preflight CORS: ajustar `src/lib/registration.ts`.) Agregar aviso de privacidad breve en el modal.
-- [ ] Validar con la directiva los textos complementarios (datos de tarjetas, enfoques de capítulos, carreras sugeridas).
+- [ ] (Futuro) Volver a poner un pre-registro con backend real (Google Apps Script / Formspree / API propia): recuperar el modal desde `3d450a2` (ver bitácora de la sesión 4) y agregar un aviso de privacidad.
+- [ ] Validar con la directiva los textos complementarios (datos de tarjetas, enfoques de capítulos).
 - [ ] Reemplazar imágenes y logos por los originales en alta resolución (idealmente logos en SVG).
 - [ ] Desplegar en Vercel (ver "Pasos de despliegue en Vercel") y generar el código QR con la URL final.
-- [ ] Probar en dispositivos reales (iPhone con Safari y Android con Chrome), incluido el teclado sobre el bottom sheet.
+- [ ] Probar en dispositivos reales (iPhone con Safari y Android con Chrome).
 - [ ] Opcional: agregar metaetiquetas Open Graph con imagen para cuando se comparta el enlace.
 - [ ] Probar el carrusel con gesto real de deslizar en iPhone/Android (en escritorio solo se probó con flechas/puntos y scroll programático).
 - [ ] Revisar con la directiva si el reverso amarillo y los kickers de los mosaicos convencen; si no, restaurar piezas desde `2b0f860`.
@@ -135,6 +145,5 @@ Descripción del primer diseño, por si hay que revertir partes:
 1. Subir los cambios a GitHub (`git push origin master`).
 2. En vercel.com → **Add New → Project** → importar el repositorio `DJCC006/IEEE_informative_site`.
 3. Vercel detecta **Vite** y toma la configuración de `vercel.json`: no sobrescribir Build / Output / Install en la UI.
-4. (Opcional) **Settings → Environment Variables:** `VITE_REGISTRATION_ENDPOINT` para Production (y Preview si se quiere probar). Sin ella, el pre-registro solo se guarda en el navegador del visitante.
-5. **Deploy.** Cada push a `master` publica producción; otras ramas generan URLs de preview.
-6. Probar la URL en un celular real y después generar el QR (con el dominio definitivo, para que el QR impreso no cambie).
+4. **Deploy.** Cada push a `master` publica producción; otras ramas generan URLs de preview.
+5. Probar la URL en un celular real y después generar el QR (con el dominio definitivo, para que el QR impreso no cambie).

@@ -224,42 +224,13 @@ export const benefits: Benefit[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* CTA y pre-registro                                                 */
+/* CTA (redirige a Instagram)                                       */
 /* ------------------------------------------------------------------ */
 
 export const cta = {
   question: '¿Listo para innovar?',
   action: '¡Únete hoy mismo!',
-};
-
-export const preRegistration = {
-  title: 'Pre-registro',
-  description:
-    'Déjanos tus datos y te contactaremos con los siguientes pasos para formar parte de la rama.',
-  fields: {
-    nombre: { label: 'Nombre completo', placeholder: 'Ej. Ana Martínez' },
-    carrera: { label: 'Carrera', placeholder: 'Ej. Ingeniería en Sistemas' },
-    contacto: {
-      label: 'Número de cuenta o teléfono',
-      placeholder: 'Ej. 12345678',
-      hint: 'Tu número de cuenta UNITEC o tu número de celular.',
-    },
-  },
-  /** Sugerencias del campo Carrera (el campo acepta texto libre). */
-  careerSuggestions: [
-    'Ingeniería en Sistemas Computacionales',
-    'Ingeniería en Mecatrónica',
-    'Ingeniería en Telecomunicaciones y Electrónica',
-    'Ingeniería Industrial y de Sistemas',
-    'Ingeniería en Energía',
-    'Ingeniería Biomédica',
-    'Ingeniería Civil',
-  ],
-  submit: 'Enviar pre-registro',
-  sending: 'Enviando…',
-  successTitle: '¡Te damos la bienvenida!',
-  successText: 'Recibimos tus datos. Muy pronto te contactaremos. Mientras tanto, síguenos en Instagram.',
-  errorText: 'No pudimos enviar tu registro. Revisa tu conexión e inténtalo de nuevo.',
+  followLabel: 'Síguenos en Instagram',
 };
 
 export const navLinks = [
@@ -270,6 +241,5 @@ export const navLinks = [
 
 export const footer = {
   eyebrow: 'Forma parte de la rama',
-  joinLabel: 'Pre-regístrate ahora',
   instagramPitch: 'Talleres, competencias y eventos de la rama.',
 };
