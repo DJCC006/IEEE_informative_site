@@ -6,7 +6,7 @@
  *
  * Convenciones:
  *  - `description` / `text` = texto ORIGINAL del panfleto (solo se corrigieron tildes).
- *  - `fact`, `detail`, `focus`, `badges` = contenido COMPLEMENTARIO creado para la
+ *  - `fact`, `kicker`, `focus`, `badges` = contenido COMPLEMENTARIO creado para la
  *    versión digital (no aparece en el panfleto). Ver HANDOFF.md → Decisiones.
  */
 import type { LucideIcon } from 'lucide-react';
@@ -82,7 +82,7 @@ export const activitiesSection = {
   title: 'Actividades y Proyectos',
   subtitle: 'Aprende, experimenta y crea con nosotros.',
   imageAlt: 'Brazos robóticos industriales trabajando en una línea de ensamblaje de circuitos',
-  hint: 'Toca una tarjeta para descubrir más',
+  hint: 'Desliza para ver más',
 };
 
 export const activities: Activity[] = [
@@ -149,7 +149,8 @@ export interface Benefit {
   title: string;
   /** Texto original del panfleto (después de los dos puntos). */
   description: string;
-  detail?: string;
+  /** Etiqueta corta del mosaico (bento). */
+  kicker?: string;
   /** Solo para "Capítulos Técnicos y Grupos de Afinidad". */
   chapters?: Chapter[];
   /** Cierre del listado original ("etc."). */
@@ -201,22 +202,21 @@ export const benefits: Benefit[] = [
     id: 'xplore',
     icon: BookOpen,
     title: 'Acceso a IEEE Xplore®',
+    kicker: 'Investigación',
     description: 'Base de datos de investigación y papers científicos de nivel mundial.',
-    detail:
-      'Consulta artículos de revistas, actas de conferencias y estándares técnicos para tus clases, tu tesis o tu próximo proyecto.',
   },
   {
     id: 'networking',
     icon: Globe2,
     title: 'Networking Global',
+    kicker: 'Conexiones',
     description: 'Conexión con miles de profesionales, investigadores y ramas a nivel internacional.',
-    detail:
-      'Comparte con otras ramas estudiantiles, asiste a congresos y construye una red de contactos que te acompañará durante toda tu carrera.',
   },
   {
     id: 'capitulos',
     icon: Users,
     title: 'Capítulos Técnicos y Grupos de Afinidad',
+    kicker: 'Comunidad',
     description: 'WIE (Women in Engineering), Computer Society, EMBS, PES, etc.',
     chapters,
     chaptersMore: 'etc.',
@@ -267,3 +267,9 @@ export const navLinks = [
   { href: '#actividades', label: 'Actividades' },
   { href: '#beneficios', label: 'Beneficios' },
 ];
+
+export const footer = {
+  eyebrow: 'Forma parte de la rama',
+  joinLabel: 'Pre-regístrate ahora',
+  instagramPitch: 'Talleres, competencias y eventos de la rama.',
+};

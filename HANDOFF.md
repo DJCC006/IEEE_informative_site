@@ -4,13 +4,23 @@
 
 ## Estado actual del proyecto
 
+**Completado — v2 (rediseño UI, 2026-12-10)**
+- [x] Snapshot del diseño v1 documentado abajo (restaurable desde el commit `2b0f860`).
+- [x] Header flotante tipo píldora de cristal con handle de Instagram y barra de progreso de lectura.
+- [x] Actividades → carrusel táctil de tarjetas azul marino con profundidad y reverso amarillo "dato curioso".
+- [x] Beneficios → mosaico bento (2 mosaicos blancos + mosaico azul de Capítulos con chips).
+- [x] Dock inferior rediseñado (degradado, brillo animado en el botón) que se oculta al llegar al footer.
+- [x] Footer rediseñado: curva superior, CTA grande, tarjeta de perfil de Instagram, navegación en botones, volver arriba.
+- [x] Tipografía Open Sans (la del panfleto) autoalojada.
+- [x] Probado a 375×812 y 430×932 (carrusel, reverso, chips, modal, Escape, dock oculto en footer); build OK.
+
 **Completado (v1.0.0, 2026-12-10)**
 - [x] Proyecto Vite + React 19 + TypeScript + Tailwind v4 + Motion + lucide-react; `npm install && npm run dev` funciona.
 - [x] Todo el contenido del panfleto en `src/data/content.ts` (verificado contra `references/ref_original.png`).
 - [x] Header sticky con logos UNITEC IEEE Student Branch | IEEE y botón rápido a Instagram.
 - [x] ¿Quiénes Somos? con foto grupal, marca de agua "HONDURAS" y switch Misión/Visión (interactivo 1).
 - [x] Actividades y Proyectos: imagen en marco de laptop + 4 tarjetas expandibles con badges y dato atractivo (interactivo 2).
-- [x] Beneficios de Ser Miembro: foto, marca de agua "INGENIERÍA", acordeón y chips de capítulos WIE / Computer Society / EMBS / PES (interactivo 3).
+- [x] Beneficios de Ser Miembro: foto, marca de agua "INGENIERÍA", acordeón (v1; bento en v2) y chips de capítulos WIE / Computer Society / EMBS / PES (interactivo 3).
 - [x] Footer con CTA y barra fija inferior (¿Listo para innovar? / ¡Únete hoy mismo! / Instagram @Balam.ieee).
 - [x] Modal (bottom sheet) de pre-registro con validación; guarda en localStorage o envía a un endpoint configurable.
 - [x] Probado en navegador a 375×812 y 430×932: sin scroll horizontal, sin errores de consola; tabs, tarjetas, acordeón, chips, validación, envío y cierre con Escape verificados.
@@ -30,6 +40,45 @@
 - Bug corregido: tras un envío exitoso, el formulario se desmontaba y el foco salía del diálogo, así que Escape dejaba de cerrar el modal. Ahora hay un listener de Escape en `document` y el foco vuelve al diálogo.
 - Creados `ARCHITECTURE.md` y `HANDOFF.md`.
 
+### 2026-12-10 — Sesión 2: rediseño UI (v2)
+- Pedido del usuario: conservar el hero y el switch Misión/Visión; rediseñar las tarjetas de Actividades y Beneficios (se veían cargadas, planas y "hechas con IA"), y mejorar el header y la barra inferior; todo limpio, moderno y fiel a la estética del panfleto.
+- Guardado el snapshot del diseño v1 en este archivo antes de tocar código.
+- Consultado el skill ui-ux-pro-max: se adoptó el patrón bento, la aparición escalonada y su checklist de accesibilidad/táctil; se DESCARTÓ su paleta (morada) y tipografía (serif) por no corresponder a la marca IEEE.
+- Nuevos/rehechos: `Header.tsx`, `Activities.tsx`, `Benefits.tsx`, `StickyCTA.tsx`, `Footer.tsx`, `App.tsx` (useInView del footer), utilidades en `index.css`, objeto `footer` y campos `kicker` en `content.ts`.
+- `Hero.tsx`: solo se cambió el tamaño del H1 a `clamp(2rem, 9.4vw, 2.6rem)` para que "¿Quiénes Somos?" quepa en una línea con Open Sans.
+- Bug corregido: el reverso de la tarjeta no cubría toda la tarjeta porque `overflow-hidden` dejaba que el navegador desplazara su contenido al cambiar el foco → `overflow-clip` en todas las tarjetas/superficies decorativas + `grid-rows-[1fr]`.
+
+## Snapshot de diseño v1 (antes del rediseño UI de la sesión 2)
+
+> **Cómo restaurar:** la v1 completa está en el commit `2b0f860` ("initial commit").
+> Para recuperar un componente concreto: `git checkout 2b0f860 -- src/components/<Archivo>.tsx`.
+
+Descripción del primer diseño, por si hay que revertir partes:
+
+- **Header (`Header.tsx`):** barra blanca translúcida (`bg-white/75` + `backdrop-blur`), alto 56 px, borde inferior gris.
+  Izquierda: logo UNITEC (h-8) · separador vertical azul marino · logo IEEE (h-6). Derecha: botón píldora azul
+  `#005596` con ícono de Instagram + texto "Síguenos".
+- **Hero / ¿Quiénes Somos? (`Hero.tsx`)** — *se conserva en la v2 (al usuario le gustó)*: trazo amarillo ondulado
+  arriba a la izquierda, marca de agua vertical "HONDURAS", foto grupal con borde blanco y bloque amarillo girado
+  -2° detrás, eyebrow "UNITEC IEEE STUDENT BRANCH", H1 azul 2.6rem, subtítulo negro en negrita y el pill switch
+  Misión/Visión (indicador azul deslizante, panel gris con borde izquierdo amarillo).
+- **Actividades (`Activities.tsx`):** fondo degradado gris→blanco, `SectionHeading` (eyebrow con barrita amarilla,
+  H2 azul, subtítulo negro), imagen de robótica dentro de un marco de laptop negro, texto "Toca una tarjeta…" con
+  ícono de mano, y 4 tarjetas apiladas tipo acordeón: fondo gris `#F8FAFC` + ring gris; ícono en cuadro azul claro
+  (azul sólido al abrir); título + texto original; chevron en círculo; fila de badges azul claro SIEMPRE visible;
+  al abrir, caja amarilla clara con borde izquierdo amarillo y el "dato atractivo". Franjas amarillas al final.
+  *Feedback del usuario:* se veían cargadas, planas y "hechas con IA".
+- **Beneficios (`Benefits.tsx`):** marca de agua "INGENIERÍA", trazo amarillo a la derecha, foto del taller (88 %
+  de ancho) con bloque amarillo girado +2°, acordeón de 3 ítems con el mismo estilo que las tarjetas de actividades
+  (primer ítem abierto). En "Capítulos" había chips píldora blancos con borde azul (azul sólido al seleccionar),
+  "etc." en gris y una tarjeta azul marino con el enfoque del capítulo.
+- **Footer (`Footer.tsx`):** fondo azul `#005596`, titular "¿Listo para innovar? ¡Únete hoy mismo!" (2.ª parte en
+  amarillo), botón amarillo "Pre-regístrate ahora", botón translúcido de Instagram, links de secciones, tarjeta
+  blanca con los logos y copyright.
+- **Barra fija inferior (`StickyCTA.tsx`):** cápsula azul marino 95 % con blur, texto "¿Listo para innovar?" a la
+  izquierda, botón amarillo "¡Únete hoy mismo!" y botón cuadrado translúcido con el ícono de Instagram.
+- **Modal (`JoinModal.tsx`):** bottom sheet blanco con asa gris, inputs grises con ícono, botón amarillo.
+
 ## Decisiones y supuestos
 
 **Textos**
@@ -41,7 +90,8 @@
 **Contenido complementario (NO está en el panfleto; revisar con la directiva de la rama)**
 - `activities[].fact`: dato atractivo de cada tarjeta. El de IEEEXtreme (24 horas, equipos de hasta 3, participación mundial) es información pública del concurso; los demás son textos motivacionales genéricos.
 - `activities[].badges`: chips derivados del texto original.
-- `benefits[].detail` (Xplore, Networking) y `chapters[].focus` (WIE, Computer Society, EMBS, PES): descripciones generales del enfoque de cada sociedad/grupo IEEE.
+- (v1) `benefits[].detail` fue eliminado en v2 para descargar los mosaicos; en su lugar hay `kicker` (Investigación / Conexiones / Comunidad).
+- `chapters[].focus` (WIE, Computer Society, EMBS, PES): descripciones generales del enfoque de cada sociedad/grupo IEEE.
 - Textos del pre-registro y del mensaje de éxito ("¡Te damos la bienvenida!", lenguaje inclusivo).
 - `preRegistration.careerSuggestions`: lista de carreras SUGERIDAS en el campo Carrera (acepta texto libre). Los nombres oficiales de UNITEC no se verificaron.
 
@@ -52,7 +102,9 @@
 **Técnicas**
 - Pre-registro sin backend por defecto: se guarda en `localStorage` del dispositivo que llena el formulario (es decir, del celular del estudiante). **No sirve para recolectar datos reales** hasta configurar `VITE_REGISTRATION_ENDPOINT`.
 - Validación de contacto: 8–12 dígitos (cuentas UNITEC y celulares de Honduras tienen 8; se toleran prefijos como +504).
-- Un solo ítem abierto a la vez en tarjetas y acordeón (menos scroll en móvil). El acordeón inicia con "Acceso a IEEE Xplore®" abierto.
+- v2: Actividades usa carrusel horizontal (una tarjeta por vista, la siguiente asoma para invitar a deslizar). Beneficios muestra todo el texto sin taps (bento); la única interacción es elegir capítulo.
+- v2: el dock inferior se oculta cuando el footer está en pantalla (el footer ya tiene CTA e Instagram), para no duplicar botones.
+- v2: textos nuevos de interfaz: "Desliza para ver más", "{n} pilares", "Forma parte de la rama", "Pre-regístrate ahora", "Talleres, competencias y eventos de la rama.", "Seguir", "Volver".
 - URL de Instagram: `https://www.instagram.com/balam.ieee/`.
 
 ## Próximos pasos / siguientes tareas
@@ -63,4 +115,5 @@
 - [ ] Desplegar (Netlify / Vercel / GitHub Pages) y generar el código QR que apunte a la URL final.
 - [ ] Probar en dispositivos reales (iPhone con Safari y Android con Chrome), incluido el teclado sobre el bottom sheet.
 - [ ] Opcional: agregar metaetiquetas Open Graph con imagen para cuando se comparta el enlace.
-- [ ] Opcional: inicializar repositorio git.
+- [ ] Probar el carrusel con gesto real de deslizar en iPhone/Android (en escritorio solo se probó con flechas/puntos y scroll programático).
+- [ ] Revisar con la directiva si el reverso amarillo y los kickers de los mosaicos convencen; si no, restaurar piezas desde `2b0f860`.

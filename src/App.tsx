@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { LazyMotion, MotionConfig, domAnimation } from 'motion/react';
+import { useRef, useState } from 'react';
+import { LazyMotion, MotionConfig, domAnimation, useInView } from 'motion/react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Activities } from './components/Activities';
@@ -12,6 +12,10 @@ export default function App() {
   const [joinOpen, setJoinOpen] = useState(false);
   const openJoin = () => setJoinOpen(true);
 
+  // El footer ya tiene su propio CTA: el dock inferior se esconde cuando aparece.
+  const footerRef = useRef<HTMLElement>(null);
+  const footerVisible = useInView(footerRef, { margin: '0px 0px -120px 0px' });
+
   return (
     // LazyMotion + `m` carga solo las features de animación que usamos (≈ bundle más ligero).
     <LazyMotion features={domAnimation} strict>
@@ -23,8 +27,8 @@ export default function App() {
             <Activities />
             <Benefits />
           </main>
-          <Footer onJoin={openJoin} />
-          <StickyCTA onJoin={openJoin} />
+          <Footer ref={footerRef} onJoin={openJoin} />
+          <StickyCTA onJoin={openJoin} hidden={footerVisible} />
           <JoinModal open={joinOpen} onClose={() => setJoinOpen(false)} />
         </div>
       </MotionConfig>

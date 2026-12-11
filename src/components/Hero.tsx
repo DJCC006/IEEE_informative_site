@@ -39,7 +39,7 @@ export function Hero() {
         <p className="mb-2 text-xs font-bold tracking-[0.14em] text-ieee-electric uppercase">{brand.name}</p>
         <h1
           id="quienes-somos-title"
-          className="text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-ieee-blue"
+          className="text-[clamp(2rem,9.4vw,2.6rem)] leading-[1.02] font-extrabold tracking-tight text-ieee-blue"
         >
           {about.title}
         </h1>

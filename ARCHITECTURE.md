@@ -33,12 +33,12 @@ panfleto_digital/
 │   ├── lib/
 │   │   └── registration.ts     # Envío y validación del pre-registro
 │   ├── components/
-│   │   ├── Header.tsx          # Header sticky: logos + botón rápido a Instagram
+│   │   ├── Header.tsx          # Header flotante (píldora de cristal): logos, Instagram, barra de progreso
 │   │   ├── Hero.tsx            # ¿Quiénes Somos? + MissionVisionTabs (interactivo 1)
-│   │   ├── Activities.tsx      # Actividades y Proyectos + ActivityCard (interactivo 2)
-│   │   ├── Benefits.tsx        # Beneficios + acordeón + ChapterPicker (interactivo 3)
-│   │   ├── Footer.tsx          # Cierre con CTA, navegación y logos
-│   │   ├── StickyCTA.tsx       # Barra fija inferior (¿Listo para innovar? / ¡Únete hoy mismo! / Instagram)
+│   │   ├── Activities.tsx      # Actividades y Proyectos: carrusel táctil + ActivityCard de 2 caras (interactivo 2)
+│   │   ├── Benefits.tsx        # Beneficios: mosaico bento + ChaptersTile con chips (interactivo 3)
+│   │   ├── Footer.tsx          # Cierre: curva, CTA, tarjeta de perfil de Instagram, navegación, logos
+│   │   ├── StickyCTA.tsx       # Dock fijo inferior (se oculta cuando el footer está visible)
 │   │   ├── JoinModal.tsx       # Bottom sheet de pre-registro (Nombre, Carrera, Cuenta/Teléfono)
 │   │   ├── SectionHeading.tsx  # Encabezado reutilizable de sección
 │   │   ├── Decorations.tsx     # Watermark ("HONDURAS"/"INGENIERÍA"), Swoosh amarillo, Stripes
@@ -62,12 +62,13 @@ panfleto_digital/
 src/data/content.ts  ──(import)──►  componentes de sección  ──►  App.tsx
                                                          ▲
                      App.tsx: estado `joinOpen` ─────────┘ (Footer / StickyCTA abren JoinModal)
+App.tsx: useInView(footer) ──► StickyCTA.hidden
 JoinModal ──► lib/registration.ts ──► POST a VITE_REGISTRATION_ENDPOINT  |  localStorage (fallback)
 ```
 
 - **Contenido vs UI:** `content.ts` exporta objetos tipados (`about`, `activities`, `benefits`, `chapters`,
   `cta`, `preRegistration`, `brand`). Cada ítem distingue el **texto original del panfleto**
-  (`description`/`text`) del **contenido complementario digital** (`fact`, `detail`, `focus`, `badges`).
+  (`description`/`text`) del **contenido complementario digital** (`fact`, `kicker`, `focus`, `badges`).
   Para corregir textos solo se edita este archivo.
 - **Estado:** local en cada componente (`useState`). No hay router ni store global: es una sola página.
   El único estado compartido es `joinOpen` en `App.tsx`.
@@ -80,8 +81,8 @@ JoinModal ──► lib/registration.ts ──► POST a VITE_REGISTRATION_ENDPO
 | # | Componente | Patrón | Accesibilidad |
 |---|------------|--------|---------------|
 | 1 | `MissionVisionTabs` (Hero) | Pill switch con indicador animado (`x: 0% / 100%`). Ambos paneles comparten la misma celda de grid para que la altura no salte. | `role=tablist/tab/tabpanel`, flechas ← →, `aria-selected` |
-| 2 | `ActivityCard` (Activities) | Tarjetas expandibles (una abierta a la vez) con ícono, badges y "dato atractivo". Animación de `height: auto`. | `aria-expanded`, `aria-controls` |
-| 3 | `BenefitItem` + `ChapterPicker` (Benefits) | Acordeón; el ítem de capítulos tiene chips tocables (WIE, Computer Society, EMBS, PES) que muestran una tarjeta con su enfoque. | `aria-expanded`, `role=region`, `aria-pressed`, `aria-live` |
+| 2 | `Activities` + `ActivityCard` | Carrusel horizontal con `scroll-snap` nativo (sin librería), contador 01/04, flechas y puntos. Cada tarjeta tiene frente (texto del panfleto + badges) y reverso amarillo con el "dato curioso" (crossfade en la misma celda de grid). | `aria-roledescription` carrusel/diapositiva, `aria-expanded`, el foco pasa a la cara visible |
+| 3 | `BenefitTile` + `ChaptersTile` (Benefits) | Mosaico bento 2 columnas: Xplore y Networking como mosaicos blancos; Capítulos como mosaico azul ancho con chips tocables (WIE, Computer Society, EMBS, PES) que muestran el enfoque. Aparición escalonada con `whileInView`. | `aria-pressed`, `aria-live`, texto original en `sr-only` |
 | — | `JoinModal` | Bottom sheet con spring, bloqueo de scroll, foco atrapado, Escape para cerrar, reset tras envío exitoso (para el siguiente visitante del stand). | `role=dialog`, `aria-modal`, `aria-invalid`, `aria-describedby` |
 
 ## Decisiones técnicas
@@ -94,16 +95,19 @@ JoinModal ──► lib/registration.ts ──► POST a VITE_REGISTRATION_ENDPO
   que se usan (sin layout/drag). `strict` impide importar `motion.*` por accidente.
   `MotionConfig reducedMotion="user"` respeta *prefers-reduced-motion*.
 - **lucide-react:** íconos tree-shakeables. El ícono de Instagram es un SVG propio porque lucide v1 eliminó los de marcas.
-- **Sin fuentes web:** pila `Open Sans → Segoe UI → system-ui` para no bloquear el render en datos móviles.
+- **Tipografía:** Open Sans (la del panfleto) autoalojada con `@fontsource-variable/open-sans` (solo eje de peso). El navegador descarga únicamente el subconjunto latino (~48 KB) gracias a `unicode-range`; `font-display: swap`.
 - **Mobile-first:** contenedor `max-w-xl`, objetivos táctiles ≥ 44 px, inputs de 16 px (evita el zoom de iOS),
   `env(safe-area-inset-bottom)` en la barra fija y el modal, `100dvh`, `touch-action: manipulation`.
-- **Decoraciones con `overflow-clip`** (no `overflow-hidden`) en secciones con marcas de agua: `hidden`
-  permite scroll programático horizontal (al enfocar/scrollIntoView) y desplazaba el contenido.
+- **`overflow-clip` en lugar de `overflow-hidden`** en secciones y tarjetas decorativas: `hidden` sigue siendo un
+  contenedor desplazable por código (al enfocar o con scrollIntoView) y desplazaba el contenido. Usarlo siempre.
+- **Sistema visual v2:** sombras `shadow-soft` / `shadow-lift` (tonalidad azul marino), patrones `bg-dots` /
+  `bg-dots-light`, animación `animate-shine` (botón del dock, se desactiva con reduced-motion) y utilidad
+  `no-scrollbar`, todo definido en `index.css`. Superficies: blanco + azul marino→azul eléctrico, acento amarillo.
 - **Imágenes:** recortadas de `references/ref_original.png` con sharp, en WebP (~17–26 KB c/u), con
   `width/height` (sin CLS), `loading="lazy"` excepto la foto del hero (`fetchPriority="high"`).
 
 ## Rendimiento (build actual)
 
-- JS: ~354 KB min / **~116 KB gzip** (React DOM ≈ 60 %, Motion ≈ 30 %).
-- CSS: ~34 KB / 7 KB gzip. Imágenes: ~107 KB en total.
-- Dependencias de runtime: `react`, `react-dom`, `motion`, `lucide-react` (nada más).
+- JS: ~372 KB min / **~122 KB gzip** (React DOM ≈ 60 %, Motion ≈ 30 %).
+- CSS: ~51 KB / 10 KB gzip. Imágenes: ~107 KB. Fuente: ~48 KB (subconjunto latino).
+- Dependencias de runtime: `react`, `react-dom`, `motion`, `lucide-react`, `@fontsource-variable/open-sans`.

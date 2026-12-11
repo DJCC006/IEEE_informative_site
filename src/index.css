@@ -9,7 +9,7 @@
   --color-card: #f8fafc; /* gris muy claro para tarjetas */
 
   --font-sans:
-    'Open Sans', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif;
+    'Open Sans Variable', 'Open Sans', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif;
 }
 
 @layer base {
@@ -34,5 +34,39 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ---------- v2: utilidades visuales ---------- */
+@theme {
+  --shadow-soft: 0 1px 2px rgb(0 51 102 / 0.05), 0 10px 30px -12px rgb(0 51 102 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(0 51 102 / 0.08), 0 22px 44px -18px rgb(0 51 102 / 0.45);
+  --animate-shine: shine 3.6s ease-in-out infinite;
+
+  @keyframes shine {
+    0%,
+    60% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(220%) skewX(-20deg);
+    }
+  }
+}
+
+/* Patrón de puntos "tecnológico" para fondos */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(0 98 155 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+@utility bg-dots-light {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+/* Oculta la barra de scroll del carrusel sin perder el scroll */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
