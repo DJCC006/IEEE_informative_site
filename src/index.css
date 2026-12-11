@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+/* Identidad visual extraída del panfleto */
+@theme {
+  --color-ieee-navy: #003366; /* azul institucional oscuro */
+  --color-ieee-blue: #005596; /* azul institucional */
+  --color-ieee-electric: #00629b; /* azul eléctrico IEEE */
+  --color-accent: #facc15; /* amarillo acento */
+  --color-card: #f8fafc; /* gris muy claro para tarjetas */
+
+  --font-sans:
+    'Open Sans', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* alto del header sticky */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-slate-800 antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ieee-electric;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
