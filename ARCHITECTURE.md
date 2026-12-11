@@ -47,8 +47,12 @@ panfleto_digital/
 │   ├── App.tsx                 # Composición de secciones + estado del modal
 │   ├── main.tsx                # Punto de entrada React
 │   └── index.css               # Tailwind v4 + tokens de color (@theme) + estilos base
-├── .claude/launch.json         # Config del servidor de desarrollo para el preview de Claude
+├── .claude/launch.json         # Servidores dev (5173) y preview (4173) para el panel de Claude
 ├── .env.example                # VITE_REGISTRATION_ENDPOINT (opcional)
+├── .gitattributes              # Fuerza finales de línea LF (Vercel compila en Linux) y marca imágenes como binarias
+├── .nvmrc                      # Node 24 (igual que engines.node)
+├── .vercelignore               # Excluye references/, .claude/ y *.md al desplegar con la CLI de Vercel
+├── vercel.json                 # Build de Vercel: npm ci → npm run build → dist/, caché y cabeceras de seguridad
 ├── index.html                  # HTML base (lang="es", viewport-fit=cover, theme-color)
 ├── vite.config.ts
 ├── tsconfig.json
@@ -105,6 +109,18 @@ JoinModal ──► lib/registration.ts ──► POST a VITE_REGISTRATION_ENDPO
   `no-scrollbar`, todo definido en `index.css`. Superficies: blanco + azul marino→azul eléctrico, acento amarillo.
 - **Imágenes:** recortadas de `references/ref_original.png` con sharp, en WebP (~17–26 KB c/u), con
   `width/height` (sin CLS), `loading="lazy"` excepto la foto del hero (`fetchPriority="high"`).
+
+## Despliegue (Vercel)
+
+- **Build:** `npm ci` → `npm run build` (`tsc --noEmit` + `vite build`) → sitio estático en `dist/`. No hay funciones serverless.
+- **Node:** `engines.node = "24.x"` en `package.json` (Vite 8 exige ≥ 22.12). Vercel usa ese valor para elegir la versión.
+- **Binarios nativos:** rolldown, Tailwind oxide, lightningcss y TypeScript 7 traen binarios por plataforma; el
+  `package-lock.json` incluye las variantes `linux-x64` que usa Vercel. Si se regenera el lockfile, verificar que sigan.
+- **Caché:** `/assets/*` tiene nombres con hash → `immutable` por 1 año. `index.html` usa la caché por defecto de Vercel (se revalida en cada deploy).
+- **Cabeceras:** `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY` + CSP `frame-ancestors 'none'` y `Permissions-Policy`.
+  No se definió una CSP completa a propósito: bloquearía la barra de comentarios de Vercel en los previews y el endpoint de pre-registro.
+- **Variables de entorno:** `VITE_REGISTRATION_ENDPOINT` se incrusta **en tiempo de build**; si se cambia en Vercel hay que volver a desplegar.
+- **Rutas:** es una sola página con anclas (`#actividades`…); no hace falta configurar rewrites de SPA.
 
 ## Rendimiento (build actual)
 

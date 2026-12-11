@@ -4,6 +4,11 @@
 
 ## Estado actual del proyecto
 
+**Completado — preparación para Vercel (sesión 3)**
+- [x] Revisión de estructura: lockfile con binarios Linux, imports con mayúsculas/minúsculas correctas, `dist/` y `.env` fuera de git.
+- [x] `vercel.json`, `.nvmrc`, `engines.node`, `.gitattributes`, `.vercelignore` y `.gitignore` ampliado.
+- [x] Simulación de build limpio (`npm ci` + `npm run build` en una copia aislada) y `dist/` verificado con `vite preview`.
+
 **Completado — v2 (rediseño UI, 2026-12-10)**
 - [x] Snapshot del diseño v1 documentado abajo (restaurable desde el commit `2b0f860`).
 - [x] Header flotante tipo píldora de cristal con handle de Instagram y barra de progreso de lectura.
@@ -47,6 +52,13 @@
 - Nuevos/rehechos: `Header.tsx`, `Activities.tsx`, `Benefits.tsx`, `StickyCTA.tsx`, `Footer.tsx`, `App.tsx` (useInView del footer), utilidades en `index.css`, objeto `footer` y campos `kicker` en `content.ts`.
 - `Hero.tsx`: solo se cambió el tamaño del H1 a `clamp(2rem, 9.4vw, 2.6rem)` para que "¿Quiénes Somos?" quepa en una línea con Open Sans.
 - Bug corregido: el reverso de la tarjeta no cubría toda la tarjeta porque `overflow-hidden` dejaba que el navegador desplazara su contenido al cambiar el foco → `overflow-clip` en todas las tarjetas/superficies decorativas + `grid-rows-[1fr]`.
+
+### 2026-12-10 — Sesión 3: preparación para Vercel
+- Revisado: repo limpio (commits `2b0f860` v1 y `3d450a2` v2), remoto `origin` en GitHub, `node_modules`/`dist`/`.env` fuera de git.
+- El lockfile v3 contiene los binarios `linux-x64` de rolldown, @tailwindcss/oxide, lightningcss y TypeScript 7 (el principal riesgo al compilar en Linux un lockfile generado en Windows).
+- Los 33 imports relativos y los recursos de `index.html` coinciden exactamente (mayúsculas/minúsculas) con los archivos versionados.
+- Agregados `vercel.json`, `.nvmrc`, `engines.node: 24.x`, `.gitattributes` (LF), `.vercelignore`; `.gitignore` + `.vercel`, `.env*.local`, `.DS_Store`. Config `preview` en `.claude/launch.json`.
+- Build limpio OK; en `vite preview` cargan las 5 imágenes y solo el subconjunto latino de Open Sans; consola sin errores.
 
 ## Snapshot de diseño v1 (antes del rediseño UI de la sesión 2)
 
@@ -112,8 +124,17 @@ Descripción del primer diseño, por si hay que revertir partes:
 - [ ] **Conectar el pre-registro a un backend real**: crear p. ej. un Google Apps Script / Formspree / API propia y poner su URL en `.env` como `VITE_REGISTRATION_ENDPOINT`. (Con Apps Script puede requerirse `Content-Type: text/plain` para evitar el preflight CORS: ajustar `src/lib/registration.ts`.) Agregar aviso de privacidad breve en el modal.
 - [ ] Validar con la directiva los textos complementarios (datos de tarjetas, enfoques de capítulos, carreras sugeridas).
 - [ ] Reemplazar imágenes y logos por los originales en alta resolución (idealmente logos en SVG).
-- [ ] Desplegar (Netlify / Vercel / GitHub Pages) y generar el código QR que apunte a la URL final.
+- [ ] Desplegar en Vercel (ver "Pasos de despliegue en Vercel") y generar el código QR con la URL final.
 - [ ] Probar en dispositivos reales (iPhone con Safari y Android con Chrome), incluido el teclado sobre el bottom sheet.
 - [ ] Opcional: agregar metaetiquetas Open Graph con imagen para cuando se comparta el enlace.
 - [ ] Probar el carrusel con gesto real de deslizar en iPhone/Android (en escritorio solo se probó con flechas/puntos y scroll programático).
 - [ ] Revisar con la directiva si el reverso amarillo y los kickers de los mosaicos convencen; si no, restaurar piezas desde `2b0f860`.
+
+## Pasos de despliegue en Vercel
+
+1. Subir los cambios a GitHub (`git push origin master`).
+2. En vercel.com → **Add New → Project** → importar el repositorio `DJCC006/IEEE_informative_site`.
+3. Vercel detecta **Vite** y toma la configuración de `vercel.json`: no sobrescribir Build / Output / Install en la UI.
+4. (Opcional) **Settings → Environment Variables:** `VITE_REGISTRATION_ENDPOINT` para Production (y Preview si se quiere probar). Sin ella, el pre-registro solo se guarda en el navegador del visitante.
+5. **Deploy.** Cada push a `master` publica producción; otras ramas generan URLs de preview.
+6. Probar la URL en un celular real y después generar el QR (con el dominio definitivo, para que el QR impreso no cambie).

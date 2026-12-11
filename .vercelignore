@@ -1,0 +1,4 @@
+# Archivos que no hacen falta para desplegar (solo aplica a `vercel` CLI)
+references/
+.claude/
+*.md
